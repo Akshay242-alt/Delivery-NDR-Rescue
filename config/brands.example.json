@@ -1,0 +1,14 @@
+{
+  "default": {
+    "tone": "friendly",
+    "allowed_actions": ["reattempt", "address_update", "prepaid", "rto", "opt_out"],
+    "languages": ["en", "hi", "hinglish", "ta"]
+  },
+  "brands": {
+    "Pilot Demo Brand": {
+      "tone": "formal",
+      "allowed_actions": ["reattempt", "address_update", "rto", "opt_out"],
+      "languages": ["en", "hi"]
+    }
+  }
+}

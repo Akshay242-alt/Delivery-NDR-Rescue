@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Dellivery Rescue | Operations</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark"><span></span><span></span><span></span></div><div><strong>dellivery</strong><small>RESCUE</small></div></div>
+    <div class="nav-caption">WORKSPACE</div>
+    <button class="nav active" data-view="dashboard"><span class="nav-icon">◫</span> Rescue desk</button>
+    <button class="nav" data-view="queue"><span class="nav-icon">◎</span> Human queue <span class="nav-count" id="queueCount">0</span></button>
+    <button class="nav" data-view="settings"><span class="nav-icon">⚙</span> Sandbox setup</button>
+    <div class="side-bottom"><span class="live-dot"></span><span>System online<small>Sandbox environment</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">Operations <span> / </span> NDR Rescue</div><div class="header-actions"><span class="live-tag"><span class="live-dot"></span> Live workspace</span><button class="btn ghost" id="authBtn">Access</button><div class="avatar">OP</div></div></header>
+    <section class="workspace" id="dashboard">
+      <div class="page-head"><div><p class="eyebrow">LAST-MILE OPERATIONS</p><h1>Rescue desk</h1><p class="subtle">Manage failed deliveries, resolve exceptions and track every customer interaction.</p></div><div class="action-group"><button class="btn secondary" id="refreshBtn">↻ Refresh</button><button class="btn primary" id="newDemoBtn">＋ New test shipment</button></div></div>
+      <div class="metric-grid">
+        <div class="metric"><span>Contacted</span><strong id="contacted">—</strong><small>Chat initiated</small></div>
+        <div class="metric"><span>Resolved</span><strong id="resolved">—</strong><small>Closed conversations</small></div>
+        <div class="metric highlighted"><span>Rescued</span><strong id="rescuedPct">—</strong><small id="rescuedCount">Confirmed TMS changes</small></div>
+        <div class="metric"><span>Median resolution</span><strong id="median">—</strong><small>Minutes from first contact</small></div>
+        <div class="metric"><span>Human queue</span><strong id="humanQueue">—</strong><small>Requires operator</small></div>
+      </div>
+      <div class="notice" id="notice" hidden></div>
+      <div class="workgrid">
+        <section class="panel inbox">
+          <div class="panel-head"><div><h2>Shipments</h2><p class="subtle" id="countLabel">Loading conversations…</p></div><span id="syncLabel" class="pill muted">Ready</span></div>
+          <div class="filters"><label class="search"><span>⌕</span><input id="search" placeholder="Search AWB or brand"></label><select id="status"><option value="">All statuses</option><option value="active">Active</option><option value="resolved">Resolved</option><option value="human">Human queue</option><option value="pending">Pending write</option><option value="returned">RTO</option><option value="opted_out">Opted out</option><option value="closed">Closed</option></select><select id="reason"><option value="">All reasons</option><option value="CUSTOMER_NOT_REACHABLE">Unreachable</option><option value="ADDRESS_ISSUE">Address issue</option><option value="COD_NOT_READY">COD not ready</option><option value="CUSTOMER_REFUSED">Refused</option><option value="FUTURE_DELIVERY_REQUESTED">Future delivery</option></select><select id="language"><option value="">All languages</option><option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Shipment / brand</th><th>Failure reason</th><th>Status</th><th>Last activity</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty"><div class="empty-icon">▤</div><h3>No conversations yet</h3><p>Connect a sandbox tenant or create a test shipment to start.</p><button class="btn secondary" id="emptySetup">Connect sandbox</button></div></div>
+          <div class="pagination"><span id="pageLabel">0 shipments</span><div><button class="btn ghost compact" id="prevPage">‹ Previous</button><button class="btn ghost compact" id="nextPage">Next ›</button></div></div>
+        </section>
+        <section class="panel details" id="detail">
+          <div class="detail-empty"><div class="empty-icon">☷</div><h3>Select a shipment</h3><p>View chat history, structured outcomes and TMS activity.</p></div>
+        </section>
+      </div>
+      <div class="footer">Dellivery NDR Rescue · Agent-assisted delivery recovery <span>PII stays in the private conversation store</span></div>
+    </section>
+    <section class="workspace settings" id="settings" hidden>
+      <div class="page-head"><div><p class="eyebrow">INTEGRATION</p><h1>Sandbox setup</h1><p class="subtle">Connect your TMS tenant and simulate real NDR events.</p></div></div>
+      <section class="panel form-panel"><h2>Connect tenant</h2><p class="subtle">Create a tenant using the TMS sandbox, then paste its API key. The key is used server-side to read NDRs and write outcomes. It is not displayed in logs.</p><label>Sandbox API key<input id="tenantKey" type="password" autocomplete="off" placeholder="Paste TMS API key"></label><label>Import limit<select id="importLimit"><option value="20">20 shipments</option><option value="50">50 shipments</option><option value="100">100 shipments</option><option value="2000">All 2,000 (rate-limited)</option></select></label><button class="btn primary" id="importBtn">Import open NDRs</button><p class="subtle">If your deployment has a TMS_API_KEY configured, leave the API key empty. Use the same tenant key for evaluator tests.</p><a class="link" href="https://d2fx6o52qv8n2b.cloudfront.net/" target="_blank" rel="noreferrer">TMS sandbox documentation ↗</a></section>
+      <section class="panel form-panel"><h2>Operations access</h2><p class="subtle">For deployed environments, enter the operations access token configured in OPS_KEY. It is stored in this browser session only.</p><label>Access token<input type="password" id="opsKey" autocomplete="off" placeholder="Operations access token"></label><button class="btn secondary" id="saveOps">Save access token</button></section>
+    </section>
+  </main>
+</div>
+<dialog id="demoDialog"><form method="dialog"><div class="dialog-head"><h2>Create test shipment</h2><button class="btn ghost" value="cancel" aria-label="Close">×</button></div><p class="subtle">Creates a fresh NDR in the sandbox, starts its conversation and opens customer chat.</p><label>Sandbox API key<input id="demoKey" type="password" placeholder="Optional if configured on server" autocomplete="off"></label><label>Failure reason<select id="demoReason"><option value="CUSTOMER_NOT_REACHABLE">Customer not reachable</option><option value="ADDRESS_ISSUE">Address issue</option><option value="COD_NOT_READY">COD not ready</option><option value="CUSTOMER_REFUSED">Customer refused</option><option value="FUTURE_DELIVERY_REQUESTED">Future delivery requested</option></select></label><label>Customer language<select id="demoLang"><option value="en">English</option><option value="hinglish">Hinglish</option><option value="hi">Hindi</option><option value="ta">Tamil</option></select></label><div class="action-group"><button class="btn secondary" value="cancel">Cancel</button><button type="button" class="btn primary" id="createDemo">Create shipment</button></div><p id="demoError" class="error"></p></form></dialog>
+<script src="/static/ops.js"></script>
+</body></html>
